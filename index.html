@@ -97,26 +97,33 @@
       <div id="start-screen" class="show" role="dialog" aria-labelledby="start-title">
         <div class="start-box">
           <h1 id="start-title">Iron Bastion</h1>
-          <p class="start-lead">Primero llega la infantería, después las motos, los Humvees, los camiones de tropas, los blindados 8x8 y los tanques, cada vez en mayor número. Detenlos durante <span data-wave-total>20</span> oleadas: empiezas con dinero para una sola torre.</p>
-          <ul class="start-howto">
-            <li><b>Clic en una celda libre</b>: pone la torre marcada en dorado a la izquierda (teclas <b>1</b> a <b>4</b>).</li>
-            <li><b>MG-7</b> ($<span data-tower-cost="mg7-vulcan">55</span>): ametralladora contra infantería y vehículos ligeros. <b>LM-2</b> ($<span data-tower-cost="lm2-lanza">135</span>): misil guiado contra blindados. <b>RK-40</b> ($<span data-tower-cost="rk40-brasa">125</span>): cohetes incendiarios contra soldados y motos, no alcanza de cerca. <b>AA-3</b> ($<span data-tower-cost="aa3-halcon">100</span>): antiaérea, solo contra drones.</li>
-            <li><b>Drones</b>: el FPV estalla en la torre más cercana y el dron de ala delta va a tu base. Solo les disparan la AA-3 y, con poco acierto, la MG-7.</li>
-            <li><b>Evolucionar</b> una torre rinde más que poner varias básicas, y le suma vida.</li>
-            <li><b>Soldados</b>: andan en unidades de 3, que valen 1 vida aunque llegue uno solo. Cada nivel de veteranía cambia una ametralladora por un lanzamisiles, y en combate lanzan granadas. Salen de la niebla: al principio por el centro de ese borde y después por cualquier punto de él. Cruzan el campo hacia tu base, sin usar el camino, y le disparan a la torre que les cierre el paso. En las últimas oleadas llegan en grupos, y quienes bajan de un vehículo llevan un escudo azul: por un instante no reciben fuego. <b>Motos</b>: esquivan la mayoría de los misiles. De motos, camiones y 8x8 destruidos bajan soldados; si llegan a tu base, quitan una vida por cada soldado que traen.</li>
-            <li><b>Cobertura</b>: en la calle un soldado queda expuesto (escudo rojo roto) y muere de un disparo. En el pasto esquiva algunas balas, pero si le pegan, muere igual. Tras una roca, un árbol o un arbusto (escudo azul), parte de los disparos, también misiles, le pega a la cobertura y él ya no muere de un disparo. Cuerpo a tierra suma un nivel: tras una cobertura esquiva todavía más (escudo dorado), pero se arrastra más lento. Los veteranos se tiran al suelo al primer disparo, y quienes bajan de un vehículo empiezan así. El lanzamisiles se dispara solo de rodilla, sin la cobertura del suelo. El napalm ignora toda cobertura.</li>
-            <li><b>Roca, árbol y arbusto</b>: de más a menos resistente y protección. La ametralladora casi no daña una roca; un misil, sí. Lo que cae deja libre la celda. Se sacan con clic: roca $50, árbol $30. Una torre aplasta el arbusto.</li>
-            <li><b>Clic en una torre</b>: abre su panel para mejorar su ataque o su blindaje, o venderla. <b>Esc</b> lo cierra.</li>
-            <li><b>La siguiente oleada</b> sale sola cuando los segundos de arriba llegan a cero, con un aviso al final; el botón la adelanta. Puedes construir, mejorar y vender también durante la oleada.</li>
-            <li><b>Antes de que salga la oleada</b>, vender devuelve todo lo que gastaste en esa torre desde la oleada anterior; por si la pusiste mal.</li>
-            <li><b>Rueda</b>: zoom · <b>botón derecho</b>: mover el mapa · <b>botón central</b>: girarlo · <b>M</b>: sonido · <b>P</b>: pausa · <b>V</b>: velocidad.</li>
-          </ul>
-          <button id="start-btn" type="button">Jugar</button>
+          <p id="start-intro" class="start-lead">Defiende tu base durante <strong><span data-wave-total>20</span> oleadas</strong>. Empieza con una torre y mejórala para resistir hasta el final.</p>
+          <div class="start-actions">
+            <button id="start-btn" type="button">Jugar</button>
+            <button id="guide-btn" type="button" aria-controls="start-guide" aria-expanded="false">Cómo jugar</button>
+          </div>
+          <div id="start-guide" hidden>
+            <p class="start-lead">Primero llega la infantería, después las motos, los Humvees, los camiones de tropas, los blindados 8x8 y los tanques, cada vez en mayor número. Detenlos durante <span data-wave-total>20</span> oleadas: empiezas con dinero para una sola torre.</p>
+            <ul class="start-howto">
+              <li><b>Clic en una celda libre</b>: pone la torre marcada en dorado a la izquierda (teclas <b>1</b> a <b>4</b>).</li>
+              <li><b>MG-7</b> ($<span data-tower-cost="mg7-vulcan">55</span>): ametralladora contra infantería y vehículos ligeros. <b>LM-2</b> ($<span data-tower-cost="lm2-lanza">135</span>): misil guiado contra blindados. <b>RK-40</b> ($<span data-tower-cost="rk40-brasa">125</span>): cohetes incendiarios contra soldados y motos, no alcanza de cerca. <b>AA-3</b> ($<span data-tower-cost="aa3-halcon">100</span>): antiaérea, solo contra drones.</li>
+              <li><b>Drones</b>: el FPV estalla en la torre más cercana y el dron de ala delta va a tu base. Solo les disparan la AA-3 y, con poco acierto, la MG-7.</li>
+              <li><b>Evolucionar</b> una torre rinde más que poner varias básicas, y le suma vida.</li>
+              <li><b>Soldados</b>: andan en unidades de 3, que valen 1 vida aunque llegue uno solo. Cada nivel de veteranía cambia una ametralladora por un lanzamisiles, y en combate lanzan granadas. Salen de la niebla: al principio por el centro de ese borde y después por cualquier punto de él. Cruzan el campo hacia tu base, sin usar el camino, y le disparan a la torre que les cierre el paso. En las últimas oleadas llegan en grupos, y quienes bajan de un vehículo llevan un escudo azul: por un instante no reciben fuego. <b>Motos</b>: esquivan la mayoría de los misiles. De motos, camiones y 8x8 destruidos bajan soldados; si llegan a tu base, quitan una vida por cada soldado que traen.</li>
+              <li><b>Cobertura</b>: en la calle un soldado queda expuesto (escudo rojo roto) y muere de un disparo. En el pasto esquiva algunas balas, pero si le pegan, muere igual. Tras una roca, un árbol o un arbusto (escudo azul), parte de los disparos, también misiles, le pega a la cobertura y él ya no muere de un disparo. Cuerpo a tierra suma un nivel: tras una cobertura esquiva todavía más (escudo dorado), pero se arrastra más lento. Los veteranos se tiran al suelo al primer disparo, y quienes bajan de un vehículo empiezan así. El lanzamisiles se dispara solo de rodilla, sin la cobertura del suelo. El napalm ignora toda cobertura.</li>
+              <li><b>Roca, árbol y arbusto</b>: de más a menos resistente y protección. La ametralladora casi no daña una roca; un misil, sí. Lo que cae deja libre la celda. Se sacan con clic: roca $50, árbol $30. Una torre aplasta el arbusto.</li>
+              <li><b>Clic en una torre</b>: abre su panel para mejorar su ataque o su blindaje, o venderla. <b>Esc</b> lo cierra.</li>
+              <li><b>La siguiente oleada</b> sale sola cuando los segundos de arriba llegan a cero, con un aviso al final; el botón la adelanta. Puedes construir, mejorar y vender también durante la oleada.</li>
+              <li><b>Antes de que salga la oleada</b>, vender devuelve todo lo que gastaste en esa torre desde la oleada anterior; por si la pusiste mal.</li>
+              <li><b>Rueda</b>: zoom · <b>botón derecho</b>: mover el mapa · <b>botón central</b>: girarlo · <b>M</b>: sonido · <b>P</b>: pausa · <b>V</b>: velocidad.</li>
+            </ul>
+          </div>
           <p id="best-score" class="start-best" hidden></p>
           <label id="registro-consent" class="start-consent" hidden>
             <input type="checkbox" id="registro-consent-check" />
             Compartir el registro de mis partidas (compras, oleadas, órdenes, daño, tiempos y errores; sin datos personales ni cookies; se borra a los 12 meses) para ajustar la dificultad.
           </label>
+          <a class="start-repo" href="https://github.com/RicardoMeloG/iron-bastion" target="_blank" rel="noopener noreferrer">Ver código en GitHub <span aria-hidden="true">↗</span></a>
           <details class="start-credits">
             <summary>Créditos</summary>
             <p>Todos los modelos 3D son diseños propios. Las torres, los vehículos y los soldados están modelados por código en <a href="https://www.blender.org/" target="_blank" rel="noopener">Blender</a>; los drones y los restos destruidos, generados con <a href="https://github.com/microsoft/TRELLIS.2" target="_blank" rel="noopener">TRELLIS.2</a> (MIT) desde imágenes de concepto hechas con IA.</p>

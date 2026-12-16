@@ -1019,19 +1019,54 @@ body.start-active #dev-controls {
   background: rgba(15, 23, 42, .95);
   box-shadow: 0 24px 60px rgba(2, 6, 23, .6);
 }
-.start-box h1 { font-size: 34px; font-weight: 900; letter-spacing: .02em; color: #f8fafc; }
-.start-lead { margin-top: 8px; font-size: 15px; line-height: 1.5; color: #cbd5e1; }
-.start-howto { margin: 16px 0 20px 18px; font-size: 13px; line-height: 1.7; color: #94a3b8; }
-.start-howto b { color: #e2e8f0; }
-#start-btn {
-  padding: 12px 40px;
-  border: none;
+.start-box h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(26px, 5vw, 40px);
+  font-weight: 900;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+  color: #f8fafc;
+}
+.start-box h1::before {
+  content: "";
+  width: 1em;
+  height: 1.06em;
+  background: var(--ui-gold);
+  clip-path: polygon(0 0, 22% 0, 22% 21%, 39% 21%, 39% 0, 61% 0, 61% 21%, 78% 21%, 78% 0, 100% 0, 100% 66%, 50% 100%, 0 66%);
+}
+.start-lead { margin-top: 12px; font-size: 15px; line-height: 1.5; color: #cbd5e1; }
+.start-lead strong { color: var(--ui-gold); }
+.start-actions { display: flex; gap: 10px; margin-top: 20px; }
+.start-actions button {
+  flex: 1;
+  min-height: 46px;
+  padding: 6px;
   border-radius: 9px;
-  background: #22c55e;
-  color: #052e16;
   font-size: 16px;
   font-weight: 800;
   cursor: pointer;
+}
+#guide-btn { background: #162c46; color: #edf6ff; border: 1px solid #46688d; }
+#guide-btn:hover { background: #224467; }
+.start-repo { float: right; margin-top: 18px; color: #7dd3fc; font-size: 13px; line-height: 1.5; font-weight: 700; text-underline-offset: 3px; }
+.start-repo:hover { color: white; }
+@media (max-height: 440px), (max-width: 500px) {
+  #start-screen { padding: 8px; }
+  .start-box { padding: 12px 16px; }
+  .start-box h1 { font-size: 24px; }
+  .start-lead { margin-top: 6px; font-size: 14px; }
+  .start-actions { margin-top: 10px; }
+  .start-actions button { font-size: 14px; }
+  .start-box :is(.start-consent, .start-credits, .start-repo) { margin-top: 8px; }
+}
+.start-howto { margin: 16px 0 20px 18px; font-size: 13px; line-height: 1.7; color: #94a3b8; }
+.start-howto b { color: #e2e8f0; }
+#start-btn {
+  border: none;
+  background: #22c55e;
+  color: #052e16;
 }
 #start-btn:hover { background: #4ade80; }
 .start-credits { margin-top: 18px; font-size: 12px; line-height: 1.6; color: #94a3b8; }

@@ -545,7 +545,21 @@ window.addEventListener('keydown', (event) => {
 
 // Pantalla de inicio (T12): cómo se juega, Jugar y créditos. «Ayuda» la vuelve a abrir.
 const startButtonEl = document.getElementById('start-btn');
-function openStartScreen() {
+const guideButtonEl = document.getElementById('guide-btn');
+const guideEl = document.getElementById('start-guide');
+
+function showGuide(expanded) {
+  guideEl.hidden = !expanded;
+  document.getElementById('start-intro').hidden = expanded;
+  guideButtonEl.setAttribute('aria-expanded', String(expanded));
+  guideButtonEl.textContent = expanded ? 'Ocultar guía' : 'Cómo jugar';
+  startScreenEl.querySelector('.start-box').scrollTop = 0;
+}
+
+guideButtonEl.addEventListener('click', () => showGuide(guideEl.hidden));
+
+function openStartScreen(withGuide = false) {
+  showGuide(withGuide);
   startButtonEl.textContent = state.wave > 0 || state.towers.length > 0 ? 'Volver al juego' : 'Jugar';
   startScreenEl.classList.add('show');
   document.body.classList.add('start-active');
@@ -582,7 +596,7 @@ startButtonEl.addEventListener('click', () => {
   enterFullscreen();
   closeStartScreen();
 });
-document.getElementById('help-btn').addEventListener('click', () => { matchRecorder.noteHelpOpened(); openStartScreen(); });
+document.getElementById('help-btn').addEventListener('click', () => { matchRecorder.noteHelpOpened(); openStartScreen(true); });
 openStartScreen();
 
 // Toda orden del jugador pasa por aquí (spec 003): se aplica al núcleo con la misma función que usa la
