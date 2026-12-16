@@ -1019,6 +1019,15 @@ body.start-active #dev-controls {
   background: rgba(15, 23, 42, .95);
   box-shadow: 0 24px 60px rgba(2, 6, 23, .6);
 }
+.start-box:has(#start-guide[hidden]) { width: min(720px, 100%); }
+.start-art {
+  display: block;
+  width: calc(100% + 60px);
+  height: auto;
+  margin: -26px -30px 18px;
+  border-bottom: 2px solid var(--ui-gold);
+}
+.start-box:has(#start-guide:not([hidden])) .start-art { display: none; }
 .start-box h1 {
   display: flex;
   align-items: center;
@@ -1052,7 +1061,14 @@ body.start-active #dev-controls {
 #guide-btn:hover { background: #224467; }
 .start-repo { float: right; margin-top: 18px; color: #7dd3fc; font-size: 13px; line-height: 1.5; font-weight: 700; text-underline-offset: 3px; }
 .start-repo:hover { color: white; }
-@media (max-height: 440px), (max-width: 500px) {
+@media (max-height: 580px), (max-width: 500px) {
+  .start-art {
+    width: calc(100% + 32px);
+    max-height: clamp(76px, 100vh - 276px, 220px);
+    object-fit: cover;
+    object-position: center 48%;
+    margin: -12px -16px 8px;
+  }
   #start-screen { padding: 8px; }
   .start-box { padding: 12px 16px; }
   .start-box h1 { font-size: 24px; }
