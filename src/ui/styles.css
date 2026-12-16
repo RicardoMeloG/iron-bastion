@@ -1064,9 +1064,9 @@ body.start-active #dev-controls {
 @media (max-height: 580px), (max-width: 500px) {
   .start-art {
     width: calc(100% + 32px);
-    max-height: clamp(76px, 100vh - 276px, 220px);
+    max-height: clamp(84px, 100vh - 240px, 220px);
     object-fit: cover;
-    object-position: center 48%;
+    object-position: center 30%;
     margin: -12px -16px 8px;
   }
   #start-screen { padding: 8px; }
